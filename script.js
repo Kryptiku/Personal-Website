@@ -6,60 +6,11 @@ class CyberpunkInterface {
     }
 
     init() {
-        this.createMatrixRain();
         this.initCyberBoxes();
         this.startSystemMonitoring();
         this.addCursorTrail();
         this.addTypingEffects();
         this.addGlitchEffects();
-    }
-
-    // Matrix Digital Rain Effect
-    createMatrixRain() {
-        const matrix = document.getElementById('matrix');
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-        
-        canvas.style.position = 'fixed';
-        canvas.style.top = '0';
-        canvas.style.left = '0';
-        canvas.style.zIndex = '1';
-        canvas.style.pointerEvents = 'none';
-        
-        matrix.appendChild(canvas);
-
-        const resizeCanvas = () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        };
-
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        const fontSize = 14;
-        const columns = canvas.width / fontSize;
-        const drops = Array(Math.floor(columns)).fill(1);
-
-        const drawMatrix = () => {
-            ctx.fillStyle = 'rgba(10, 10, 15, 0.04)';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.fillStyle = '#00ff41';
-            ctx.font = fontSize + 'px monospace';
-
-            for (let i = 0; i < drops.length; i++) {
-                const text = this.matrixChars[Math.floor(Math.random() * this.matrixChars.length)];
-                ctx.fillStyle = `rgba(0, 255, 65, ${Math.random() * 0.8 + 0.2})`;
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
-                drops[i]++;
-            }
-        };
-
-        setInterval(drawMatrix, 35);
     }
 
     // Initialize Cyber Boxes with Advanced Effects
@@ -118,51 +69,58 @@ class CyberpunkInterface {
     }
 
     createHoverParticles(box) {
-        for (let i = 0; i < 5; i++) {
-            const particle = document.createElement('div');
-            particle.style.position = 'absolute';
-            particle.style.width = '3px';
-            particle.style.height = '3px';
-            particle.style.background = '#00ffff';
-            particle.style.borderRadius = '50%';
-            particle.style.boxShadow = '0 0 10px #00ffff';
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.top = Math.random() * 100 + '%';
-            particle.style.pointerEvents = 'none';
-            particle.style.zIndex = '10';
-            
-            box.appendChild(particle);
-
-            // Animate particle
-            particle.animate([
-                { transform: 'translate(0, 0) scale(1)', opacity: 1 },
-                { transform: `translate(${(Math.random() - 0.5) * 100}px, ${(Math.random() - 0.5) * 100}px) scale(0)`, opacity: 0 }
-            ], {
-                duration: 1000,
-                easing: 'ease-out'
-            }).onfinish = () => particle.remove();
-        }
+        this.createTotemBurstEffect(box);
     }
 
-    // System Monitoring with Dynamic Stats
-    startSystemMonitoring() {
-        const cpuElement = document.getElementById('cpu');
-        const memElement = document.getElementById('mem');
+    // Totem of Undying-style particle burst
+    createTotemBurstEffect(box) {
+        const rect = box.getBoundingClientRect();
+        const centerX = box.offsetWidth / 2;
+        const centerY = box.offsetHeight / 2;
         
-        if (!cpuElement || !memElement) return;
-
-        setInterval(() => {
-            // Simulate dynamic system stats
-            const cpu = Math.floor(Math.random() * 40) + 60; // 60-100%
-            const mem = (Math.random() * 2 + 1.5).toFixed(1); // 1.5-3.5GB
+        // Create burst particles (like totem explosion)
+        for (let i = 0; i < 12; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'totem-particle';
             
-            cpuElement.textContent = cpu + '%';
-            memElement.textContent = mem + 'GB';
-
-            // Color coding based on values
-            cpuElement.style.color = cpu > 85 ? '#ff0080' : cpu > 75 ? '#ffff00' : '#00ff41';
+            // Random direction for burst
+            const angle = (i / 12) * Math.PI * 2;
+            const distance = 60 + Math.random() * 40;
+            const dx = Math.cos(angle) * distance;
+            const dy = Math.sin(angle) * distance;
             
-        }, 2000);
+            particle.style.left = centerX + 'px';
+            particle.style.top = centerY + 'px';
+            particle.style.setProperty('--dx', dx + 'px');
+            particle.style.setProperty('--dy', dy + 'px');
+            
+            box.appendChild(particle);
+            
+            // Remove after animation
+            setTimeout(() => particle.remove(), 1200);
+        }
+        
+        // Create floating particles (like totem secondary effect)
+        for (let i = 0; i < 8; i++) {
+            setTimeout(() => {
+                const floater = document.createElement('div');
+                floater.className = 'totem-particle floating';
+                
+                const startX = centerX + (Math.random() - 0.5) * 100;
+                const startY = centerY + (Math.random() - 0.5) * 100;
+                const endX = (Math.random() - 0.5) * 120;
+                const endY = -60 - Math.random() * 40;
+                
+                floater.style.left = startX + 'px';
+                floater.style.top = startY + 'px';
+                floater.style.setProperty('--fx', endX + 'px');
+                floater.style.setProperty('--fy', endY + 'px');
+                
+                box.appendChild(floater);
+                
+                setTimeout(() => floater.remove(), 2000);
+            }, i * 100);
+        }
     }
 
     // Cursor Trail Effect
@@ -205,28 +163,50 @@ class CyberpunkInterface {
         });
     }
 
-    // Typing Animation for Data Values
+    // Typing Animation for "I'm a" Section with Typewriter Effect
     addTypingEffects() {
-        const typingElements = document.querySelectorAll('.typing-text');
-        
-        typingElements.forEach((element, index) => {
-            const text = element.textContent;
-            element.textContent = '';
-            
-            setTimeout(() => {
-                let i = 0;
-                const typeWriter = () => {
-                    if (i < text.length) {
-                        element.textContent += text.charAt(i);
-                        i++;
-                        setTimeout(typeWriter, 50 + Math.random() * 50);
+        const typingElements = document.querySelectorAll('.typing-text span');
+        const words = ["Vibe Coder", "Gamer", "Developer", "Pirater", "Modder"];
+        let wordIndex = 0;
+
+        if (typingElements.length === 0) {
+            console.error('No elements found for typing effect.');
+            return;
+        }
+
+        console.log('Typing effect initialized for elements:', typingElements);
+
+        typingElements.forEach((element) => {
+            const cursor = document.createElement('span');
+            cursor.className = 'cursor';
+            cursor.textContent = '|';
+            element.parentNode.appendChild(cursor);
+
+            const typeWord = (word) => {
+                let charIndex = 0;
+                element.textContent = '';
+
+                const typeChar = () => {
+                    if (charIndex < word.length) {
+                        element.textContent += word.charAt(charIndex);
+                        charIndex++;
+                        setTimeout(typeChar, 100); // Type next character every 100ms
                     } else {
-                        // Remove typing cursor after completing
-                        element.style.borderRight = 'none';
+                        setTimeout(() => {
+                            wordIndex = (wordIndex + 1) % words.length;
+                            typeWord(words[wordIndex]);
+                        }, 2000); // Pause for 2 seconds before typing the next word
                     }
                 };
-                typeWriter();
-            }, (index + 1) * 1000);
+
+                typeChar();
+            };
+
+            typeWord(words[wordIndex]);
+
+            setInterval(() => {
+                cursor.style.visibility = cursor.style.visibility === 'hidden' ? 'visible' : 'hidden';
+            }, 500); // Blink cursor every 500ms
         });
     }
 
@@ -266,20 +246,97 @@ class CyberpunkInterface {
     }
 }
 
+// Navigation click handlers
+function setupNavigation() {
+    const navLinks = document.querySelectorAll('nav a');
+    const sections = document.querySelectorAll('.section');
+
+    navLinks.forEach((link, index) => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            // Hide all sections
+            sections.forEach(section => section.style.display = 'none');
+
+            // Show the clicked section
+            sections[index].style.display = 'flex';
+
+            // Update navigation highlight
+            updateActiveNav(index);
+        });
+    });
+
+    // Show only the first section on load
+    sections.forEach((section, idx) => {
+        section.style.display = idx === 0 ? 'flex' : 'none';
+    });
+}
+
+// Update active navigation link
+function updateActiveNav(sectionIndex) {
+    const navLinks = document.querySelectorAll('nav a');
+    navLinks.forEach((link, index) => {
+        if (index === sectionIndex) {
+            link.classList.add('active');
+        } else {
+            link.classList.remove('active');
+        }
+    });
+}
+
+// Update active navigation link
+function updateActiveNav(sectionIndex) {
+    const navLinks = document.querySelectorAll('nav a');
+    navLinks.forEach((link, index) => {
+        if (index === sectionIndex) {
+            link.classList.add('active');
+        } else {
+            link.classList.remove('active');
+        }
+    });
+}
+
+// Detect the current section in view and update navigation
+function setupSectionObserver() {
+    const sections = document.querySelectorAll('.section');
+    const options = {
+        root: null, // Use the viewport as the root
+        threshold: 0.5 // Trigger when 50% of the section is visible
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            console.log(`Observing section: ${entry.target.id}, isIntersecting: ${entry.isIntersecting}`); // Debugging log
+            if (entry.isIntersecting) {
+                const sectionIndex = Array.from(sections).indexOf(entry.target);
+                console.log(`Section in view: ${entry.target.id}, Index: ${sectionIndex}`); // Debugging log
+                updateActiveNav(sectionIndex);
+            }
+        });
+    }, options);
+
+    sections.forEach((section) => {
+        console.log(`Setting up observer for section: ${section.id}`); // Debugging log
+        observer.observe(section);
+    });
+}
+
 // Initialize when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
     new CyberpunkInterface();
-    
+    setupNavigation(); // Setup navigation click handlers
+    setupSectionObserver(); // Observe sections for navigation highlighting
+
     // Add some additional easter eggs
     let konamiCode = [];
     const konamiSequence = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65]; // Up Up Down Down Left Right Left Right B A
-    
+
     document.addEventListener('keydown', (e) => {
         konamiCode.push(e.keyCode);
         if (konamiCode.length > konamiSequence.length) {
             konamiCode.shift();
         }
-        
+
         if (JSON.stringify(konamiCode) === JSON.stringify(konamiSequence)) {
             // Easter egg activated!
             document.body.style.filter = 'hue-rotate(180deg)';

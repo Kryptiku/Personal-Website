@@ -1,170 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
+    
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Audiowide&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <title>ネオ東京 - Aldrich Ryan V. Antony</title>
+    <title>Portfolio Website</title>
 </head>
 <body>
-    <!-- Matrix Rain Background -->
-    <div class="matrix-bg" id="matrix"></div>
-    
-    <!-- Cyberpunk Grid Background -->
-    <div class="cyber-grid"></div>
-    
-    <!-- Neon Lines -->
-    <div class="neon-lines">
-        <div class="line line-1"></div>
-        <div class="line line-2"></div>
-        <div class="line line-3"></div>
-        <div class="line line-4"></div>
-    </div>
-    
-    <!-- Holographic Overlay -->
-    <div class="hologram-overlay"></div>
-    <!-- Main Terminal Interface -->
-    <div class="terminal-header">
-        <div class="terminal-controls">
-            <span class="control red"></span>
-            <span class="control yellow"></span>
-            <span class="control green"></span>
-        </div>
-        <div class="terminal-title">NEURAL_LINK_v2.4.7 - 接続中...</div>
-        <div class="system-status">
-            <span class="status-item">CPU: <span class="status-value" id="cpu">73%</span></span>
-            <span class="status-item">MEM: <span class="status-value" id="mem">2.1GB</span></span>
-            <span class="status-item">NET: <span class="status-value online">ONLINE</span></span>
-        </div>
-    </div>
+        <div id="matrix"></div>
+    <header>
+        <a href="#" class="logo">Aldrich Ryan Antony</a>
 
-    <div class="container">
-        <!-- Cyber Box 1 - Basic Info -->
-        <div class="cyber-box" data-tilt>
-            <div class="box-header">
-                <div class="box-id">ID: 0x001</div>
-                <div class="box-status">ACTIVE</div>
+        <nav>
+            <a href="#home" class="active">Home</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#experience">Experience</a>
+        </nav>
+    </header>
+    <div class="scroll-container">
+        <!-- Home Section -->
+        <section id="home" class="section home-section">
+            <div class="section-content">
+                <div class="home-info">
+                    <h1>Hi, It's <span>Ryan</span></h1>
+                    <h3 class="typing-text">I'm a <span></span></h3>
+                    <p>I'm just a guy who looks like somebody. Pero sabi ni Elwin hindi....
+                        <br>
+                        Di naikot pero nafiflip.
+                    </p>
+                    <div class="social-icons">
+                        <a href="https://www.linkedin.com/in/aldrich-ryan-antony-617826326/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://github.com/Kryptiku" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="https://www.instagram.com/ryceiscool/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="cards-container">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <h3>About Me</h3>
+                                <p>Hover to learn more</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>About Me</h3>
+                                <p>I like to tinker around with things, break them down to understand them.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <h3>My Journey</h3>
+                                <p>Hover to explore</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>My Journey</h3>
+                                <p>Same story a Journey to the West, but with more coding and less monkey king.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <h3>Contact</h3>
+                                <p>Hover to connect</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Contact</h3>
+                                <p>Secret for now hihi....</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="hologram-border"></div>
-            <div class="particles"></div>
-            <div class="data-stream"></div>
-            <div class="content">
-                <div class="icon-container">
-                    <img src="assets/lul.png" width="40" height="40" alt="Basic Info Icon" class="icon">
-                    <div class="icon-glow"></div>
-                </div>
-                <div class="title">
-                    <h2 class="glitch-text" data-text="BASIC_INFO">BASIC_INFO</h2>
-                    <div class="japanese-text">基本情報</div>
-                </div>
-                <div class="data-lines">
-                    <div class="data-line">
-                        <span class="data-label">NAME:</span>
-                        <span class="data-value typing-text">Aldrich Ryan V. Antony, BSCS</span>
-                    </div>
-                    <div class="data-line">
-                        <span class="data-label">BIRTH:</span>
-                        <span class="data-value typing-text">2004.03.01</span>
-                    </div>
-                    <div class="data-line">
-                        <span class="data-label">STATUS:</span>
-                        <span class="data-value online">ONLINE</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+        </section>
 
-        <!-- Cyber Box 2 - Contact -->
-        <div class="cyber-box" data-tilt>
-            <div class="box-header">
-                <div class="box-id">ID: 0x002</div>
-                <div class="box-status">ACTIVE</div>
+        <!-- Skills Section -->
+        <section id="skills" class="section skills-section">
+            <div class="section-content">
+                <h2>Skills</h2>
+                <div class="cards-container">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <h3>Frontend</h3>
+                                <p>Hover to see skills</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Frontend</h3>
+                                <p>HTML, CSS, JavaScript, Flutter</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <h3>Backend</h3>
+                                <p>Hover to see skills</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Backend</h3>
+                                <p>Node.js, Python, Java, Flutter, C++, C, C#</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <h3>Tools</h3>
+                                <p>Hover to see tools</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Tools</h3>
+                                <p>Git, Docker, VS Code</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="hologram-border"></div>
-            <div class="particles"></div>
-            <div class="data-stream"></div>
-            <div class="content">
-                <div class="icon-container">
-                    <img src="assets/robo.png" width="40" height="40" alt="Contact Icon" class="icon">
-                    <div class="icon-glow"></div>
-                </div>
-                <div class="title">
-                    <h2 class="glitch-text" data-text="CONTACT_NET">CONTACT_NET</h2>
-                    <div class="japanese-text">通信網</div>
-                </div>
-                <div class="data-lines">
-                    <div class="data-line">
-                        <span class="data-label">EMAIL:</span>
-                        <a href="mailto:21-03781@g.batstate-u.edu.ph" class="cyber-link">21-03781@g.batstate-u.edu.ph</a>
-                    </div>
-                    <div class="data-line">
-                        <span class="data-label">GITHUB:</span>
-                        <a href="https://github.com/Kryptiku" target="_blank" rel="noopener noreferrer" class="cyber-link">github.com/Kryptiku</a>
-                    </div>
-                    <div class="data-line">
-                        <span class="data-label">PROTOCOL:</span>
-                        <span class="data-value">HTTPS/SSL</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+        </section>
 
-        <!-- Cyber Box 3 - Personal Info -->
-        <div class="cyber-box" data-tilt>
-            <div class="box-header">
-                <div class="box-id">ID: 0x003</div>
-                <div class="box-status">ACTIVE</div>
+        <!-- Education Section -->
+        <section id="education" class="section education-section">
+            <div class="section-content">
+                <h2>Education</h2>
+                <div class="cards-container">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <h3>University</h3>
+                                <p>Hover for details</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>University</h3>
+                                <p>Batangas State University</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <h3>Certifications</h3>
+                                <p>Hover to see certs</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Certifications</h3>
+                                <p>Wala pa :(</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <h3>Online Courses</h3>
+                                <p>Hover to explore</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Online Courses</h3>
+                                <p>Continuous learning journey</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="hologram-border"></div>
-            <div class="particles"></div>
-            <div class="data-stream"></div>
-            <div class="content">
-                <div class="icon-container">
-                    <img src="assets/babyrage.png" width="40" height="40" alt="Personal Info Icon" class="icon">
-                    <div class="icon-glow"></div>
-                </div>
-                <div class="title">
-                    <h2 class="glitch-text" data-text="PERSONAL_DATA">PERSONAL_DATA</h2>
-                    <div class="japanese-text">個人データ</div>
-                </div>
-                <div class="data-lines">
-                    <div class="data-line">
-                        <span class="data-label">SKILLS:</span>
-                        <span class="data-value">Cyber Security, Games</span>
-                    </div>
-                    <div class="data-line">
-                        <span class="data-label">LOCATION:</span>
-                        <span class="data-value">Philippines</span>
-                    </div>
-                    <div class="data-line">
-                        <span class="data-label">ACCESS_LVL:</span>
-                        <span class="data-value online">ADMIN</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- Floating UI Elements -->
-    <div class="floating-ui">
-        <div class="ui-element ui-top-left">
-            <div class="ui-text">NEURAL_INTERFACE</div>
-            <div class="ui-bar"></div>
-        </div>
-        <div class="ui-element ui-top-right">
-            <div class="ui-text">データ転送中...</div>
-            <div class="ui-progress"></div>
-        </div>
-        <div class="ui-element ui-bottom-left">
-            <div class="ui-text">SYSTEM_OPTIMAL</div>
-        </div>
-        <div class="ui-element ui-bottom-right">
-            <div class="ui-text">接続安定</div>
-        </div>
+        <!-- Experience Section -->
+        <section id="experience" class="section experience-section">
+            <div class="section-content">
+                <h2>Experience</h2>
+                <div class="cards-container">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <h3>Current Role</h3>
+                                <p>Hover for details</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Current Role</h3>
+                                <p>Student ni Ma'am</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <h3>Previous Work</h3>
+                                <p>Hover to see history</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Previous Work</h3>
+                                <p>TBA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <h3>Projects</h3>
+                                <p>Hover to explore</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <h3>Projects</h3>
+                                <p>TBA pero meron na ako</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </div>
     <script src="script.js"></script>
+    <script>
+    const audio = new Audio('Franz_Ferdinand.m4a');
+    audio.loop = true;
+    audio.play(); // Start playing music
+</script>
 </body>
 </html>
