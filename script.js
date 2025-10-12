@@ -13,6 +13,11 @@ class CyberpunkInterface {
         this.addGlitchEffects();
     }
 
+    // Stub system monitoring to avoid runtime errors if not implemented elsewhere
+    startSystemMonitoring() {
+        // Intentionally left blank. Add metrics or diagnostics here if needed.
+    }
+
     // Initialize Cyber Boxes with Advanced Effects
     initCyberBoxes() {
         const boxes = document.querySelectorAll('.cyber-box');
@@ -269,18 +274,6 @@ function setupNavigation() {
     // Show only the first section on load
     sections.forEach((section, idx) => {
         section.style.display = idx === 0 ? 'flex' : 'none';
-    });
-}
-
-// Update active navigation link
-function updateActiveNav(sectionIndex) {
-    const navLinks = document.querySelectorAll('nav a');
-    navLinks.forEach((link, index) => {
-        if (index === sectionIndex) {
-            link.classList.add('active');
-        } else {
-            link.classList.remove('active');
-        }
     });
 }
 
